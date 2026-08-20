@@ -627,6 +627,20 @@ select.has-value {
   color: var(--accent-soft);
 }
 
+/* Dropdown options — dark background + light text for readability */
+select option {
+  background-color: #1a2035;
+  color: #e8ecf5;
+  font-weight: 500;
+  padding: 8px 12px;
+}
+
+select option:checked,
+select option:hover {
+  background-color: #2a3250;
+  color: #ffffff;
+}
+
 .reset-btn {
   background: transparent;
   border: 1px solid var(--border);
@@ -1427,6 +1441,11 @@ body {
   transition: transform 0.3s ease;
 }
 
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 </style>
 </head>
 <body>
@@ -1832,32 +1851,101 @@ function getSystemImage(system) {
   return SYSTEM_IMAGES[key] || "";
 }
 
-const DATA = [
-  {     id: "MV-SP-01", system: "MV", category: "", orientation: "", circuits: "", equipment: "เสา", phase: "", hangType: "", standard: "", routeType: "ทางตรง", poleType: "SP", standardName: "เสา SP ทางตรง ระบบ MV", standardCode: "PEA-MV-SP-01", description: "มาตรฐานการติดตั้งเสาเดี่ยว (Single Pole) สำหรับเส้นทางตรง ระบบแรงดันกลาง", fileURL: "", image1URL: "", notes: "ใช้กับเส้นทางตรงเท่านั้น มุมไม่เกิน 5 องศา" },
-  {     id: "2301", system: "MV", category: "", orientation: "", circuits: "", equipment: "เสา", phase: "", hangType: "", standard: "", routeType: "ทางตรง", poleType: "CCB มี OHGW", standardName: "เสา CCB ทางตรง ระบบ MV", standardCode: "PEA-MV-CCB-01", description: "มาตรฐานการติดตั้งเสาคู่ (CCB) สำหรับเส้นทางตรง", fileURL: "https://drive.google.com/file/d/15ykvdpbBeA3pUCgIga8L7PMuZODcq6Xp", image1URL: "", notes: "" },
-  {     id: "2301B", system: "MV", category: "", orientation: "", circuits: "", equipment: "เสา", phase: "", hangType: "", standard: "", routeType: "ทางตรง", poleType: "CCB ไม่มี OHGW", standardName: "เสา CCB ทางตรง ระบบ MV", standardCode: "PEA-MV-CCB-01", description: "มาตรฐานการติดตั้งเสาคู่ (CCB) สำหรับเส้นทางตรง", fileURL: "https://drive.google.com/file/d/1hSsT5zn-9QSiSl82waoOJqksP-L6-8-m", image1URL: "", notes: "" },
-  {     id: "2311", system: "MV", category: "", orientation: "", circuits: "", equipment: "เสา", phase: "", hangType: "", standard: "", routeType: "ทางตรง", poleType: "CCB-BA", standardName: "เสา CCB ทางตรง ระบบ MV", standardCode: "PEA-MV-CCB-01", description: "มาตรฐานการติดตั้งเสาคู่ (CCB) สำหรับเส้นทางตรง", fileURL: "https://drive.google.com/file/d/1TsAPnVaJ8u1ktGvBs0PMchruffkMzKjo", image1URL: "", notes: "" },
-  {     id: "2304A", system: "MV", category: "", orientation: "", circuits: "", equipment: "เสา", phase: "", hangType: "", standard: "", routeType: "ทางตรง", poleType: "คอน CCB", standardName: "เสา CCB ทางตรง ระบบ MV", standardCode: "PEA-MV-CCB-01", description: "มาตรฐานการติดตั้งเสาคู่ (CCB) สำหรับเส้นทางตรง", fileURL: "https://drive.google.com/file/d/1IPQ_N3N3YdZDZVPravygrVDh1L6NmBri", image1URL: "", notes: "" },
-  {     id: "MV-DP-01", system: "MV", category: "", orientation: "", circuits: "", equipment: "เสา", phase: "", hangType: "", standard: "", routeType: "ทางโค้ง", poleType: "DP", standardName: "เสา DP ทางโค้ง ระบบ MV", standardCode: "PEA-MV-DP-01", description: "มาตรฐานการติดตั้งเสาคู่ (Double Pole) สำหรับทางโค้ง", fileURL: "", image1URL: "", notes: "ใช้กับมุมโค้ง 5-30 องศา" },
-  {     id: "2304", system: "MV", category: "", orientation: "", circuits: "", equipment: "เสา", phase: "", hangType: "", standard: "", routeType: "ทางโค้ง", poleType: "CCB", standardName: "เสา CCB ทางโค้ง ระบบ MV", standardCode: "PEA-MV-CCB-02", description: "มาตรฐานการติดตั้งเสา CCB สำหรับทางโค้ง", fileURL: "https://drive.google.com/file/d/1M1KOeX_oAy1hevknKUpY1hQwUhsg81wB", image1URL: "", notes: "" },
-  {     id: "MV-CTB-01", system: "MV", category: "", orientation: "", circuits: "", equipment: "เสา", phase: "", hangType: "", standard: "", routeType: "Spacer", poleType: "CTB", standardName: "เสา CTB ระบบ Spacer Cable", standardCode: "PEA-MV-CTB-01", description: "มาตรฐานการติดตั้งเสา CTB สำหรับระบบ Spacer Cable", fileURL: "", image1URL: "", notes: "" },
-  {     id: "MV-CSC-01", system: "MV", category: "", orientation: "", circuits: "", equipment: "เสา", phase: "", hangType: "", standard: "", routeType: "Spacer", poleType: "CSC", standardName: "เสา CSC ระบบ Spacer Cable", standardCode: "PEA-MV-CSC-01", description: "มาตรฐานการติดตั้งเสา CSC สำหรับระบบ Spacer Cable", fileURL: "", image1URL: "", notes: "" },
-  {     id: "TR-CABLE", system: "TR", category: "", orientation: "", circuits: "", equipment: "", phase: "", hangType: "", standard: "ขนาดสายกับระยะห่างหม้อแปลง", routeType: "", poleType: "", standardName: "ระยะห่างหม้อแปลงกับขนาด cable ที่ควรใช้", standardCode: "PEA-TR-ระยะสาย", description: "มาตรฐานการเลือกขนาดสายให้สัมพันธ์กับระยะห่างและขนาดหม้อแปลง", fileURL: "", image1URL: "", notes: "" },
-  {     id: "2724", system: "TR", category: "", orientation: "", circuits: "", equipment: "", phase: "", hangType: "นั่งร้าน", standard: "มาตราฐานติดตั้งหม้อแปลงบนนั่งร้าน 50-500 KVA", routeType: "", poleType: "", standardName: "ติดตั้งหม้อแปลงบนนั่งร้าน 50-500 KVA", standardCode: "PEA-TR-นั่งร้าน", description: "มาตรฐานการติดตั้งหม้อแปลงบนนั่งร้าน รองรับขนาด 50-500 KVA", fileURL: "https://drive.google.com/file/d/1B-CKOj2GMJqeh1Iv3jUcAAXQ4gemT43P", image1URL: "", notes: "" },
-  {     id: "2701B", system: "TR", category: "", orientation: "", circuits: "", equipment: "", phase: "1 phase", hangType: "เสาเดียว", standard: "การติดตั้งหม้อแปลง 1 phase เสาเดียว", routeType: "", poleType: "", standardName: "ติดตั้งหม้อแปลง 1 phase เสาเดียว", standardCode: "PEA-TR-1P-SP", description: "มาตรฐานการติดตั้งหม้อแปลง 1 เฟส บนเสาเดียว", fileURL: "https://drive.google.com/file/d/1gUMreAAvziAvwgSn4EYAnK-pdMh69ZDn", image1URL: "", notes: "" },
-  {     id: "2718B", system: "TR", category: "", orientation: "", circuits: "", equipment: "", phase: "3 phase", hangType: "เสาเดียว", standard: "การติดตั้งหม้อแปลง 3 phase เสาเดียว", routeType: "", poleType: "", standardName: "ติดตั้งหม้อแปลง 3 phase เสาเดียว", standardCode: "PEA-TR-3P-SP", description: "มาตรฐานการติดตั้งหม้อแปลง 3 เฟส บนเสาเดียว", fileURL: "https://drive.google.com/file/d/1A8bTj_A4g9O7hMbumGX51o15psJnqRrV", image1URL: "", notes: "" },
-  {     id: "0207", system: "LV", category: "rack", orientation: "แนวตั้ง", circuits: "1", equipment: "Rack เสา 9 สำหรับทางตรง 0-5 องศา และ ทางโค้ง 5-60 องศา", phase: "", hangType: "", standard: "", routeType: "", poleType: "", standardName: "Rack เสา 9 สำหรับทางตรง 0-5 องศา และ ทางโค้ง 5-60 องศา", standardCode: "PEA-LV-RACK-01", description: "", fileURL: "https://drive.google.com/file/d/19CgKBsd6AM-Jq7S9qQr5BhdgH8b-RDmr", image1URL: "", notes: "" },
-  {     id: "0208", system: "LV", category: "rack", orientation: "แนวตั้ง", circuits: "1", equipment: "Rack เสา 9 สำหรับทางโค้ง 60 องศา", phase: "", hangType: "", standard: "", routeType: "", poleType: "", standardName: "Rack เสา 9 สำหรับทางโค้ง 60 องศา", standardCode: "PEA-LV-RACK-02", description: "", fileURL: "https://drive.google.com/file/d/1JnaPGT5CZIqotbnZnKsa43UspM21Y2YQ", image1URL: "", notes: "" },
-  {     id: "0210", system: "LV", category: "rack", orientation: "แนวตั้ง", circuits: "1", equipment: "Rack เสา 9 เสาต้นสุดท้าย", phase: "", hangType: "", standard: "", routeType: "", poleType: "", standardName: "Rack เสา 9 เสาต้นสุดท้าย", standardCode: "PEA-LV-RACK-03", description: "", fileURL: "https://drive.google.com/file/d/1d2ItWfv3vnwIDsJOvPAl24fce3PgJg5k", image1URL: "", notes: "" },
-  {     id: "0213", system: "LV", category: "rack", orientation: "แนวตั้ง", circuits: "2", equipment: "Rack 2 วงจร เสา 9 สำหรับทางตรง 0-5 องศา และ ทางโค้ง 5-60 องศา", phase: "", hangType: "", standard: "", routeType: "", poleType: "", standardName: "Rack 2 วงจร เสา 9 สำหรับทางตรง 0-5 องศา และ ทางโค้ง 5-60 องศา", standardCode: "PEA-LV-RACK-04", description: "", fileURL: "https://drive.google.com/file/d/1dxsUrcEa0xKkIAynOjnqoO0657_QnOr0", image1URL: "", notes: "" },
-  {     id: "0214", system: "LV", category: "rack", orientation: "แนวตั้ง", circuits: "2", equipment: "Rack 2 วงจร เสา 9 สำหรับต่อสายแยก", phase: "", hangType: "", standard: "", routeType: "", poleType: "", standardName: "Rack 2 วงจร เสา 9 สำหรับต่อสายแยก", standardCode: "PEA-LV-RACK-05", description: "", fileURL: "https://drive.google.com/file/d/11uLfCwhTiDzKU9RFhxJHtxl30JJuEUOB", image1URL: "", notes: "" },
-  {     id: "0215", system: "LV", category: "rack", orientation: "แนวตั้ง", circuits: "2", equipment: "Rack เสา 9 เสาต้นสุดท้าย", phase: "", hangType: "", standard: "", routeType: "", poleType: "", standardName: "Rack เสา 9 เสาต้นสุดท้าย (2 วงจร)", standardCode: "PEA-LV-RACK-06", description: "", fileURL: "https://drive.google.com/file/d/1xj4I8sEJUU7ApkR31v78o5F_4882b2yx", image1URL: "", notes: "" },
-  {     id: "0216", system: "LV", category: "rack", orientation: "แนวนอน", circuits: "1", equipment: "ลูกรอกแนวนอนสำหรับทางตรง 0-5 องศา 1 วงจร", phase: "", hangType: "", standard: "", routeType: "", poleType: "", standardName: "ลูกรอกแนวนอนสำหรับทางตรง 0-5 องศา 1 วงจร", standardCode: "PEA-LV-RACK-07", description: "", fileURL: "https://drive.google.com/file/d/12Z7HADhiDLFCLRBD81aRhTdJ3I3FChwB", image1URL: "", notes: "" },
-  {     id: "0217", system: "LV", category: "rack", orientation: "แนวนอน", circuits: "2", equipment: "ลูกรอกแนวนอนสำหรับทางตรง 0-5 องศา 2 วงจร", phase: "", hangType: "", standard: "", routeType: "", poleType: "", standardName: "ลูกรอกแนวนอนสำหรับทางตรง 0-5 องศา 2 วงจร", standardCode: "PEA-LV-RACK-08", description: "", fileURL: "https://drive.google.com/file/d/1otctuMWKDWWCJxuRb3WHoZU5dtXdivKu", image1URL: "", notes: "" },
-  {     id: "0209A", system: "LV", category: "ปรีฟอร์ม", orientation: "", circuits: "1", equipment: "การติดตั้งปรีฟอร์ม เสาต้นสุดท้าย", phase: "", hangType: "", standard: "", routeType: "", poleType: "", standardName: "การติดตั้งปรีฟอร์ม เสาต้นสุดท้าย", standardCode: "PEA-LV-PREFORM-01", description: "", fileURL: "https://drive.google.com/file/d/1XcNRilXwT8ch6KjHmgDO0ecBpv3dL333", image1URL: "", notes: "" },
-  {     id: "0402", system: "LV", category: "ล่อฟ้า", orientation: "", circuits: "", equipment: "การติดตั้งกับดักเสิร์จแรงต่ำ", phase: "", hangType: "", standard: "", routeType: "", poleType: "", standardName: "การติดตั้งกับดักเสิร์จแรงต่ำ", standardCode: "PEA-LV-SURGE-01", description: "", fileURL: "https://drive.google.com/file/d/1aSKgQITPh5emaI0V2QQRXiyd8Lg-xg8l", image1URL: "", notes: "" },
-  {     id: "0802", system: "LV", category: "ไฟถนน", orientation: "", circuits: "", equipment: "การติดตั้งกิ่งไฟถนน", phase: "", hangType: "", standard: "", routeType: "", poleType: "", standardName: "การติดตั้งกิ่งไฟถนน", standardCode: "PEA-LV-LIGHT-01", description: "", fileURL: "https://drive.google.com/file/d/1jF3FNFSmz1aBLcBx30uBfTqu7fAbGVRo", image1URL: "", notes: "" },
-];
+let DATA = [];
+
+// ===== Google Sheets CSV Source =====
+const CSV_URL = "https://docs.google.com/spreadsheets/d/1XJAWnevonMOImKFwlwnagJgW_pwu4hBYzybBGcNcTVo/gviz/tq?tqx=out:csv&sheet=Standards";
+
+// Robust CSV parser (handles quoted fields, commas inside quotes, newlines)
+function parseCSV(csv) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+  let i = 0;
+  while (i < csv.length) {
+    const ch = csv[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (csv[i + 1] === '"') { field += '"'; i += 2; continue; }
+        inQuotes = false; i++; continue;
+      }
+      field += ch; i++; continue;
+    }
+    if (ch === '"') { inQuotes = true; i++; continue; }
+    if (ch === ',') { row.push(field); field = ""; i++; continue; }
+    if (ch === '\r') { i++; continue; }
+    if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ""; i++; continue; }
+    field += ch; i++;
+  }
+  // Last field
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => r.length > 1 || (r.length === 1 && r[0].trim() !== ""));
+}
+
+// Map CSV column header -> DATA field name
+// Headers from Thai spreadsheet → English field names used in code
+const COLUMN_MAP = {
+  "ID": "id",
+  "System": "system",
+  "หมวดหมู่": "category",
+  "แนว": "orientation",
+  "จำนวนวงจร": "circuits",
+  "Equipment": "equipment",
+  "phase": "phase",
+  "Phase": "phase",
+  "ชนิดการแขวน": "hangType",
+  "มาตรฐาน": "standard",
+  "RouteType": "routeType",
+  "PoleType": "poleType",
+  "StandardName": "standardName",
+  "StandardCode": "standardCode",
+  "Description": "description",
+  "FileURL": "fileURL",
+  "Image1URL": "image1URL",
+  "Notes": "notes"
+};
+
+function rowsToData(rows) {
+  if (!rows || rows.length < 2) return [];
+  const headers = rows[0].map(h => (h || "").trim());
+  const result = [];
+  for (let r = 1; r < rows.length; r++) {
+    const row = rows[r];
+    const obj = {
+      id: "", system: "", category: "", orientation: "", circuits: "",
+      equipment: "", phase: "", hangType: "", standard: "",
+      routeType: "", poleType: "", standardName: "", standardCode: "",
+      description: "", fileURL: "", image1URL: "", notes: ""
+    };
+    for (let c = 0; c < headers.length && c < row.length; c++) {
+      const h = headers[c];
+      const key = COLUMN_MAP[h];
+      if (key) obj[key] = (row[c] || "").trim();
+    }
+    // Skip completely empty rows
+    if (obj.id || obj.standardName || obj.system) {
+      result.push(obj);
+    }
+  }
+  return result;
+}
+
+async function loadDataFromCSV() {
+  try {
+    const response = await fetch(CSV_URL);
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const csvText = await response.text();
+    const rows = parseCSV(csvText);
+    const data = rowsToData(rows);
+    if (data.length === 0) throw new Error("No data parsed from CSV");
+    return data;
+  } catch (err) {
+    console.error("Failed to load CSV:", err);
+    return null;
+  }
+}
+
 
 // ===== System schemas =====
 // บอกว่าแต่ละ System ต้องโชว์ dropdown อะไรบ้าง
@@ -1871,8 +1959,8 @@ const SCHEMAS = {
     hint: "<strong>ระบบแรงดันต่ำ (LV):</strong> เลือก หมวดหมู่ → แนว → จำนวนวงจร → อุปกรณ์"
   },
   TR: {
-    fields: ["phase", "hangType", "standard"],
-    hint: "<strong>หม้อแปลง (TR):</strong> เลือก เฟส → ชนิดการแขวน → มาตรฐาน"
+    fields: ["category", "phase", "hangType", "standard"],
+    hint: "<strong>หม้อแปลง (TR):</strong> เลือก หมวดหมู่ → เฟส → ชนิดการแขวน → มาตรฐาน"
   }
 };
 
@@ -2066,8 +2154,14 @@ function updateAllSelects() {
     }
   }
 
-  // === TR path: Phase → HangType → Standard ===
+  // === TR path: Category → Phase → HangType → Standard ===
   if (state.system === "TR") {
+    if (!fields.category.classList.contains("hidden")) {
+      populateSelect(selects.category, uniqueValues(filtered, "category"),
+        state.category, "— เลือกหมวดหมู่ —");
+    }
+    if (state.category) filtered = filtered.filter(d => d.category === state.category);
+
     if (!fields.phase.classList.contains("hidden")) {
       populateSelect(selects.phase, uniqueValues(filtered, "phase"),
         state.phase, "— เลือกเฟส —");
@@ -2453,11 +2547,43 @@ if (bubbleEl) {
 }
 
 // ===== INIT =====
-$("totalCount").textContent = DATA.length;
-$("dataCount").textContent = DATA.length;
-updateSchemaVisibility();
-updateAllSelects();
-renderResults();
+async function init() {
+  // Show loading state
+  const grid = $("resultsGrid");
+  grid.innerHTML = `
+    <div class="empty-state" style="grid-column: 1/-1;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div style="width:48px;height:48px;border:4px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+        <h3>กำลังโหลดข้อมูลจาก Google Sheets...</h3>
+        <p>โปรดรอสักครู่</p>
+      </div>
+    </div>`;
+
+  // Try to load from CSV
+  const csvData = await loadDataFromCSV();
+
+  if (csvData && csvData.length > 0) {
+    DATA = csvData;
+    console.log(`✅ Loaded ${DATA.length} rows from Google Sheets`);
+  } else {
+    // Fallback: show error
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column: 1/-1;">
+        <svg viewBox="0 0 24 24" style="fill:var(--danger);"><path d="M12 2L1 21h22L12 2zm0 4.5L19.5 19h-15L12 6.5zM11 16h2v2h-2zm0-6h2v5h-2z"/></svg>
+        <h3>โหลดข้อมูลไม่สำเร็จ</h3>
+        <p>ตรวจสอบว่า Google Sheets ตั้งเป็น "Anyone with the link" แล้ว<br>หรือ refresh หน้าใหม่อีกครั้ง</p>
+      </div>`;
+    return;
+  }
+
+  $("totalCount").textContent = DATA.length;
+  $("dataCount").textContent = DATA.length;
+  updateSchemaVisibility();
+  updateAllSelects();
+  renderResults();
+}
+
+init();
 </script>
 
 </body>
