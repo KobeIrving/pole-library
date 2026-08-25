@@ -2159,7 +2159,12 @@ function getFilteredData() {
         (item.description || "").toLowerCase().includes(q) ||
         (item.equipment || "").toLowerCase().includes(q) ||
         (item.poleType || "").toLowerCase().includes(q) ||
-        (item.category || "").toLowerCase().includes(q)
+        (item.category || "").toLowerCase().includes(q) ||
+        (item.orientation || "").toLowerCase().includes(q) ||
+        (item.circuits || "").toLowerCase().includes(q) ||
+        (item.phase || "").toLowerCase().includes(q) ||
+        (item.hangType || "").toLowerCase().includes(q) ||
+        (item.routeType || "").toLowerCase().includes(q)
       );
     });
   }
@@ -2435,33 +2440,14 @@ function renderPdfViewer(item) {
   const tabsId = "pdf-tabs-" + Date.now();
 
   container.innerHTML = `
-    <div class="pdf-method-tabs" id="${tabsId}">
-      <button class="pdf-method-tab active" data-method="drive">Google Drive</button>
-      <button class="pdf-method-tab" data-method="gview">Docs Viewer</button>
-      <button class="pdf-method-tab" data-method="pdfjs">PDF.js</button>
-    </div>
     <div class="pdf-viewer-frame">
       <iframe id="${frameId}" src="${previewUrl}" allow="autoplay" loading="lazy"></iframe>
     </div>
     <div class="pdf-help">
-      💡 ถ้าไฟล์ไม่แสดง ลองสลับ tab ด้านบน หรือกดปุ่ม <strong>"เปิดในแท็บใหม่"</strong> 🔗 ด้านบนขวา
+      💡 ถ้าไฟล์ไม่แสดง กดปุ่ม <strong>"เปิดในแท็บใหม่"</strong> 🔗 ด้านบนขวา
     </div>`;
 
-  // Wire up tabs
-  setTimeout(() => {
-    const tabsContainer = document.getElementById(tabsId);
-    const frame = document.getElementById(frameId);
-    if (tabsContainer && frame) {
-      const urls = { drive: previewUrl, gview: gviewUrl, pdfjs: pdfjsUrl };
-      tabsContainer.querySelectorAll(".pdf-method-tab").forEach(tab => {
-        tab.addEventListener("click", () => {
-          tabsContainer.querySelectorAll(".pdf-method-tab").forEach(t => t.classList.remove("active"));
-          tab.classList.add("active");
-          frame.src = urls[tab.dataset.method];
-        });
-      });
-    }
-  }, 50);
+  // Single viewer — no tabs needed
 
   ["pdfFullscreenBtn", "pdfNewTabBtn", "pdfDownloadBtn"].forEach(id => $(id).style.display = "flex");
   $("pdfNewTabBtn").href = item.fileURL;
